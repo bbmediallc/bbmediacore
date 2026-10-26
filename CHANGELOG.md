@@ -2,6 +2,13 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.0.7] - 2026-10-26
+
+### Added
+- Font Awesome 7 (from cdnjs) on every front-end page, moved here from B&B
+  Media Elementor Add-Ons, so every site with BB Media Core has it. Same
+  "font-awesome-7" handle, so sites still on an older Add-Ons load it once.
+
 ## [2.0.6] - 2026-10-22
 
 ### Fixed
