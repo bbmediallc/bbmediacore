@@ -2,6 +2,13 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.0.8] - 2026-10-26
+
+### Added
+- A featured image thumbnail column on the Pages list (a gray placeholder
+  when a page has none), moved here from B&B Media Elementor Add-Ons. Sites
+  still on an older Add-Ons keep its column and don't get a second one.
+
 ## [2.0.7] - 2026-10-26
 
 ### Added
