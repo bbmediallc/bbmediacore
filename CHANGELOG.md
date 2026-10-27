@@ -2,6 +2,14 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.0.9] - 2026-10-27
+
+### Added
+- Elementor editor: a link field's options (open in new window, nofollow,
+  custom attributes) are always visible instead of hidden behind the gear
+  icon, so they're harder to forget. Moved here from B&B Media Elementor
+  Add-Ons and the CountyOps Addon. Editor only; the live site doesn't change.
+
 ## [2.0.8] - 2026-10-26
 
 ### Added
