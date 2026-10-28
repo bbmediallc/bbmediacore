@@ -54,7 +54,19 @@ function bbcore_redirect_to_dashboard() {
     // Only a plain visit to /wp-admin/ or index.php. Other plugins open their
     // own screens at /wp-admin/?something (WooCommerce's email preview,
     // Gravity Forms' column picker), and redirecting those breaks them.
-    if ($pagenow !== 'index.php' || !empty($_GET) || $_SERVER['REQUEST_METHOD'] !== 'GET') {
+    // The exception is User Switching, which lands on /wp-admin/ with
+    // ?user_switched=true (and switched_back or switched_off). Those are
+    // carried over so its "Switched to..." notice still shows.
+    if ($pagenow !== 'index.php' || $_SERVER['REQUEST_METHOD'] !== 'GET') {
+        return;
+    }
+    $switching = array();
+    foreach (array('user_switched', 'switched_back', 'switched_off') as $key) {
+        if (isset($_GET[$key])) {
+            $switching[$key] = sanitize_key(wp_unslash($_GET[$key]));
+        }
+    }
+    if (count($_GET) !== count($switching)) {
         return;
     }
     // Network Admin's dashboard (multisite) is also index.php; leave it alone.
@@ -63,7 +75,7 @@ function bbcore_redirect_to_dashboard() {
     }
 
     if (bbcore_can_access_dashboard()) {
-        wp_safe_redirect(admin_url('admin.php?page=custom_dashboard'));
+        wp_safe_redirect(add_query_arg($switching, admin_url('admin.php?page=custom_dashboard')));
         exit;
     }
 }

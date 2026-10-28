@@ -36,6 +36,7 @@ Sites updating from BB Media Core 1.6.x are set to B&B Media automatically.
 
 = 2.0.9 =
 * Elementor editor: link options (open in new window, nofollow) always visible instead of behind the gear icon (moved from B&B Media Elementor Add-Ons and the CountyOps Addon).
+* Switching users with User Switching now lands on the custom dashboard.
 
 = 2.0.8 =
 * Featured image thumbnail column on the Pages list (moved from B&B Media Elementor Add-Ons).

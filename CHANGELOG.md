@@ -10,6 +10,11 @@ Each `## [version]` section becomes the release notes on GitHub.
   icon, so they're harder to forget. Moved here from B&B Media Elementor
   Add-Ons and the CountyOps Addon. Editor only; the live site doesn't change.
 
+### Fixed
+- Switching users with the User Switching plugin (or switching back) now
+  lands on the custom dashboard instead of the default WordPress one, and
+  User Switching's "Switched to..." notice still shows.
+
 ## [2.0.8] - 2026-10-26
 
 ### Added
