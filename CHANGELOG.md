@@ -2,6 +2,16 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.0.10] - 2026-10-30
+
+### Fixed
+- WordPress could silently turn off auto-updates for this plugin. It is
+  hidden on the Plugins page from everyone but the brand admin, and when
+  anyone else turned any plugin's auto-updates on or off, WordPress dropped
+  the plugins it couldn't see from the auto-update list. The plugin now
+  stays in that list while auto-update settings change, so its setting
+  keeps whatever was chosen. It stays hidden on the Plugins page.
+
 ## [2.0.9] - 2026-10-27
 
 ### Added

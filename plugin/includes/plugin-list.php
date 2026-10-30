@@ -7,8 +7,25 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// True while someone turns a plugin's auto-updates on or off (the Plugins
+// page links, its bulk actions, or the AJAX toggle). WordPress then drops
+// every plugin missing from the 'all_plugins' list from the auto-update
+// list, so this plugin must stay in that list or its setting is lost.
+function bbcore_is_auto_update_change() {
+    if (wp_doing_ajax()) {
+        return isset($_POST['action']) && $_POST['action'] === 'toggle-auto-updates';
+    }
+    $actions = array('enable-auto-update', 'disable-auto-update', 'enable-auto-update-selected', 'disable-auto-update-selected');
+    foreach (array('action', 'action2') as $key) {
+        if (isset($_REQUEST[$key]) && in_array($_REQUEST[$key], $actions, true)) {
+            return true;
+        }
+    }
+    return false;
+}
+
 function bbcore_hide_plugin_row_from_others($plugins) {
-    if (isset($plugins[BBCORE_BASENAME]) && !bbcore_is_brand_admin()) {
+    if (isset($plugins[BBCORE_BASENAME]) && !bbcore_is_brand_admin() && !bbcore_is_auto_update_change()) {
         unset($plugins[BBCORE_BASENAME]);
     }
     return $plugins;
