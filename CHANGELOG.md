@@ -2,6 +2,18 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.2.0] - 2026-12-08
+
+### Added
+- Lead source: one Hidden field with the Parameter Name `bb_first_touch`
+  now records everything in one line, e.g. `Google Organic | Referrer:
+  https://www.google.com/ | Landing: /services | Campaign: google / cpc /
+  spring`. Empty parts are left out. The four separate parameters still work.
+
+### Changed
+- The Lead source note on Brand Settings > Features says what each
+  parameter records, instead of reading as "pick one of four".
+
 ## [2.1.0] - 2026-12-08
 
 ### Added

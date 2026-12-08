@@ -109,6 +109,6 @@ bottom, save it as `plugin/brands/<id>/brand.php`, add its `logo` and
   `bbmediacore.zip` file on each release. Sites check it without logging in.
 - The lead source cookie name `bb_ft` and the Gravity Forms parameter names
   `bb_lead_source`, `bb_first_referrer`, `bb_first_landing` and
-  `bb_first_campaign`. Forms on client sites are set up with them.
+  `bb_first_campaign` and `bb_first_touch`. Forms on client sites are set up with them.
 - `Requires PHP: 5.6`: some sites may run old PHP. GitHub checks every
   change against PHP 5.6, 7.4 and 8.3.

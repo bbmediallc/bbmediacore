@@ -7,7 +7,7 @@
 // named bb_ft for 90 days, and never overwrites it. When a Gravity Form is
 // submitted, PHP reads the cookie, sorts it into a source (Google Organic,
 // Google Ads, ...) and fills any field whose "Parameter Name" is one of
-// bbcore_lead_source_fields(). Sorting happens at submission, so page
+// bbcore_lead_source_fields() (bb_first_touch holds all four in one). Sorting happens at submission, so page
 // caching doesn't affect it. No names, emails or IP addresses are stored.
 
 if (!defined('ABSPATH')) {
@@ -26,6 +26,7 @@ function bbcore_lead_source_fields() {
         'bb_first_referrer' => 'ref',
         'bb_first_landing' => 'landing',
         'bb_first_campaign' => 'campaign',
+        'bb_first_touch' => 'all',
     );
 }
 
@@ -82,9 +83,20 @@ function bbcore_lead_source_cookie() {
 
 function bbcore_lead_source_value($key, $d) {
     if ($d === false) {
-        return $key === 'source' ? 'Unknown' : '';
+        return ($key === 'source' || $key === 'all') ? 'Unknown' : '';
     }
     switch ($key) {
+        case 'all':
+            // e.g. "Google Organic | Referrer: https://www.google.com/ | Landing: /services | Campaign: google / cpc / spring"
+            $parts = array(bbcore_lead_source_classify($d));
+            $labels = array('ref' => 'Referrer', 'landing' => 'Landing', 'campaign' => 'Campaign');
+            foreach ($labels as $part => $label) {
+                $value = bbcore_lead_source_value($part, $d);
+                if ($value !== '') {
+                    $parts[] = $label . ': ' . $value;
+                }
+            }
+            return implode(' | ', $parts);
         case 'source':
             return bbcore_lead_source_classify($d);
         case 'ref':
