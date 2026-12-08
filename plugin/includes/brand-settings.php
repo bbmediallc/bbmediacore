@@ -109,6 +109,7 @@ add_action('admin_post_bbcore_delete_brand', 'bbcore_handle_delete_brand');
 function bbcore_handle_save_features() {
     bbcore_verify_brand_request('bbcore_save_features');
     update_option('bbcore_tutorials_enabled', empty($_POST['tutorials_enabled']) ? 0 : 1);
+    update_option('bbcore_lead_source_enabled', empty($_POST['lead_source_enabled']) ? 0 : 1);
     bbcore_brand_settings_redirect(array('bbcore_msg' => 'features_saved'));
 }
 add_action('admin_post_bbcore_save_features', 'bbcore_handle_save_features');
@@ -204,6 +205,12 @@ function bbcore_render_features() {
                     <?php if (bbcore_tutorials_enabled()) : ?>
                         <a href="<?php echo esc_url(bbcore_tutorials_manager_url()); ?>">Manage tutorial videos</a> (<?php echo (int) count(bbcore_get_tutorials()); ?> added)
                     <?php endif; ?></p>
+                </td>
+            </tr><tr>
+                <th scope="row">Lead source</th>
+                <td>
+                    <label><input type="checkbox" name="lead_source_enabled" value="1" <?php checked(bbcore_lead_source_enabled()); ?>> Record each visitor's first-touch source in Gravity Forms entries</label>
+                    <p class="description">Saves how a visitor first found the site (Google Organic, Google Ads, Facebook/Instagram, AI Assistant, Other Search, Other Website or Direct) in a first-party cookie named <code>bb_ft</code> for 90 days. To record it, add Hidden fields to a form and, under Advanced &gt; Allow field to be populated dynamically, set the Parameter Name to <code>bb_lead_source</code>, <code>bb_first_referrer</code>, <code>bb_first_landing</code> or <code>bb_first_campaign</code>. Purge the page cache after turning this on or off.</p>
                 </td>
             </tr></table>
             <?php submit_button('Save features', 'secondary'); ?>

@@ -2,6 +2,24 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.1.0] - 2026-12-08
+
+### Added
+- First-touch lead source tracking for Gravity Forms, off by default. Turn
+  it on per site under Dashboard > Brand Settings > Features. A small inline
+  script (no extra file or request) saves how a visitor first found the
+  site in a first-party cookie named `bb_ft` for 90 days and never
+  overwrites it. When a Gravity Form is submitted, Hidden fields with these
+  Parameter Names are filled in:
+  - `bb_lead_source`: Google Ads, Facebook/Instagram, AI Assistant, Google
+    Organic, Other Search, Other Website, Direct, or Unknown (no cookie:
+    JavaScript or cookies blocked, or a bot)
+  - `bb_first_referrer`: the site the visitor came from
+  - `bb_first_landing`: the first page they saw
+  - `bb_first_campaign`: utm_source / utm_medium / utm_campaign
+  The source is worked out when the form is submitted, so page caching
+  doesn't affect it. No names, emails or IP addresses are stored.
+
 ## [2.0.10] - 2026-10-30
 
 ### Fixed

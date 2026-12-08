@@ -4,7 +4,7 @@ Tags: core functionality, admin, custom dashboard, support form, white label
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 5.6
-Stable tag: 2.0.10
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,9 @@ Only the support@bandbmedia.com account can choose the company or change brand s
 Sites updating from BB Media Core 1.6.x are set to B&B Media automatically.
 
 == Changelog ==
+
+= 2.1.0 =
+* Added: first-touch lead source tracking for Gravity Forms (off by default; Dashboard > Brand Settings > Features).
 
 = 2.0.10 =
 * Fixed: WordPress could silently turn off auto-updates for this plugin when another admin changed any plugin's auto-update setting.
