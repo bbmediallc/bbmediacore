@@ -2,6 +2,15 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.3.0] - 2026-12-16
+
+### Changed
+- WordPress updates no longer add that year's new default theme (Twenty
+  Twenty-Five, etc.) to the site. WordPress itself still updates as normal,
+  and themes already installed still get their updates. This uses WordPress's
+  own CORE_UPGRADE_SKIP_NEW_BUNDLED setting; a site can turn it back on by
+  setting it to false in wp-config.php.
+
 ## [2.2.0] - 2026-12-08
 
 ### Added
