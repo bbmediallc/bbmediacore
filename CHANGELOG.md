@@ -2,6 +2,13 @@
 
 Each `## [version]` section becomes the release notes on GitHub.
 
+## [2.4.0] - 2026-12-17
+
+### Changed
+- WordPress no longer asks admins to confirm the administration email after
+  logging in ("Remind me later" / "The email is correct"). The email itself
+  doesn't change, and still gets WordPress's notices.
+
 ## [2.3.0] - 2026-12-16
 
 ### Changed

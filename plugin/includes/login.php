@@ -21,3 +21,8 @@ function bbcore_login_logo_text() {
     return bbcore_brand('name');
 }
 add_filter('login_headertext', 'bbcore_login_logo_text');
+
+// Never send admins to WordPress's "Confirm your administration email" screen
+// after logging in. On white-labeled sites the address is ours, which confuses
+// clients. 0 is WordPress's own way to turn the check off.
+add_filter( 'admin_email_check_interval', '__return_zero' );
